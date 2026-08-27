@@ -1,11 +1,6 @@
 # WordPress WooCommerce Flutter App
 
-
-<video src="https://github.com/user-attachments/assets/0566b712-9708-4309-9e6a-e54f91d8d07c" width="100%" controls preload="metadata">
-
-
-
-
+<video src="https://github.com/user-attachments/assets/0566b712-9708-4309-9e6a-e54f91d8d07c" width="100%" controls preload="metadata"></video>
 
 A Flutter e-commerce application tailored for **WordPress & WooCommerce** stores. Features localized Persian UI (Shamsi dates, custom fonts, formatted numbers), JWT authentication, server-backed cart, and **ZarinPal** payment gateway integration via in-app WebView.
 
