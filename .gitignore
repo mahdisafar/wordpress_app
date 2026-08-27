@@ -1,0 +1,60 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+Thumbs.db
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IDEs & Editors
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+
+# Flutter / Dart / Pub
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+lib/constanst/constanst.dart
+# Ephemeral & Platform build caches
+**/flutter/ephemeral/
+**/ephemeral/
+ios/Pods/
+ios/.symlinks/
+android/.gradle/
+android/app/debug
+android/app/profile
+android/app/release
+
+# Obfuscation & Symbols
+app.*.symbols
+app.*.map.json
+
+# Environment & Sensitive Files
+*.env
+.env
+
+
+# Large media files
+*.mp4
+*.mov
+*.zip
+
+/build/
+**/build/
+android/app/build/
