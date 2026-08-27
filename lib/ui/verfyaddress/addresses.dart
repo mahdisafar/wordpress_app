@@ -106,14 +106,14 @@ class _AddressesState extends State<Addresses> {
     final state = shop.state;
     final isLoading = shop.isLoading(LoadingKeys.updateCustomerDetails);
 
-    // ۱. حالت بارگذاری
+    
     if (isLoading) {
       return const SliverFillRemaining(
         child: Center(child: CircularProgressIndicator()),
       );
     }
 
-    // ۲. حالت لیست خالی
+    
     if (addresses.isEmpty && state != HomeState.error) {
       return SliverFillRemaining(
         child: Center(

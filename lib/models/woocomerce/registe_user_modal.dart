@@ -8,7 +8,7 @@ class CustomerModal {
   Map<String, dynamic> tojson() {
     Map<String, dynamic> json = {};
     json.addAll({
-      "email": email, // حتماً باید با حروف کوچک باشد
+      "email": email, 
       "first_name": firstname,
       "last_name": lastname,
       "password": password,

@@ -23,20 +23,20 @@ class _BoxDetailstempState extends State<BoxDetailstemp> {
         textDirection: TextDirection.rtl,
         child: Row(
           children: [
-            // بخش ۱: آیکون یا تصویر پیش‌فرض سمت راست
+            
             const SizedBox(width: 20),
             SizedBox(
                 height: 300,
                 width: 200,
                 child: ClipRRect(
                   borderRadius:
-                      BorderRadius.circular(10), // کمی لبه‌ها را گرد کنیم
+                      BorderRadius.circular(10), 
                   child: Image.asset("assets/images/تازاکی بی رنگ.webp"),
                 )),
             SizedBox(
               width: 30,
             ),
-            // بخش ۲: ستون اطلاعات (مدرس، پیش‌نیاز و ...)
+            
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,7 +58,7 @@ class _BoxDetailstempState extends State<BoxDetailstemp> {
     );
   }
 
-  // متد کمکی برای ساخت ردیف‌های اطلاعاتی
+  
   Widget _buildInfoRow(String title, String value, {bool isHighlight = false}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

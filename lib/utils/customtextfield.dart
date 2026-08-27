@@ -65,7 +65,7 @@ class Customtextfield extends StatelessWidget {
                   ),
                   errorBorder: OutlineInputBorder(
                     borderRadius:
-                        BorderRadius.circular(5.0), // حتماً شعاع یکسان بده
+                        BorderRadius.circular(5.0), 
                     borderSide: BorderSide(color: Colors.red, width: 1.0),
                   ),
 
@@ -73,10 +73,10 @@ class Customtextfield extends StatelessWidget {
                     borderRadius: BorderRadius.circular(5.0),
                     borderSide: BorderSide(
                         color: Colors.red,
-                        width: 2.0), // ضخامت بیشتر برای تمرکز
+                        width: 2.0), 
                   ),
 
-                  // سایر بوردها...
+                  
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5.0),
                     borderSide: BorderSide(color: Constants.blackColor),

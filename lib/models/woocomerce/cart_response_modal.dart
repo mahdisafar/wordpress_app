@@ -1,4 +1,4 @@
-// --- توابع کمکی تبدیل داده بدون ارور ---
+
 double _toDouble(dynamic val) {
   if (val == null) return 0.0;
   if (val is num) return val.toDouble();
@@ -26,7 +26,7 @@ class CartResponseModal {
   CartResponseModal.fromJson(Map<String, dynamic> json) {
     status = json['status'] is bool ? json['status'] : true;
 
-    // پشتیبانی همزمان از data و items
+    
     var listData = json['data'] ?? json['items'];
     if (listData != null && listData is List) {
       data = <CartItem>[];
@@ -75,7 +75,7 @@ class CartItem {
     double sub = _toDouble(json['line_subtotal']);
     double tot = _toDouble(json['line_total']);
 
-    // اگر سرور line_subtotal یا line_total نفرستاده بود، بر اساس قیمت محاسبه می‌شود
+    
     if (sub == 0.0 && rawPrice > 0) {
       sub = rawPrice * (quantity ?? 1);
     }

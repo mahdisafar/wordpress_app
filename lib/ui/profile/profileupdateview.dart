@@ -15,13 +15,13 @@ class Profileupdateview extends StatefulWidget {
 }
 
 class _ProfileupdateviewState extends State<Profileupdateview> {
-  // کنترلرهای متنی برای مدیریت ورودی‌های کاربر
+  
   final TextEditingController _firstNameController = TextEditingController();
   final TextEditingController _lastNameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
 
-  bool _isSaving = false; // برای مدیریت حالت لودینگ دکمه ذخیره
+  bool _isSaving = false; 
   CustomerDetailsModel? user;
   bool isloading = false;
 
@@ -46,7 +46,7 @@ class _ProfileupdateviewState extends State<Profileupdateview> {
 
   @override
   void dispose() {
-    // آزاد کردن حافظه کنترلرها
+    
     _firstNameController.dispose();
     _lastNameController.dispose();
     _emailController.dispose();
@@ -57,14 +57,14 @@ class _ProfileupdateviewState extends State<Profileupdateview> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Constants.solidGlassColor, // همان رنگ پس‌زمینه پروفایل
+      backgroundColor: Constants.solidGlassColor, 
       body: isloading
           ? ThreeDotWaiting()
           : SafeArea(
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    // ۱. بخش هدر (دکمه برگشت و عنوان)
+                    
                     Padding(
                       padding: const EdgeInsets.all(20.0),
                       child: Row(
@@ -85,7 +85,7 @@ class _ProfileupdateviewState extends State<Profileupdateview> {
 
                     const SizedBox(height: 10),
 
-                    // ۲. باکس اصلی فرم اطلاعات
+                    
                     Container(
                       width: context.width * 0.9,
                       padding: const EdgeInsets.symmetric(
@@ -115,7 +115,7 @@ class _ProfileupdateviewState extends State<Profileupdateview> {
                             label: "شماره موبایل",
                             icon: Icons.phone_android_outlined,
                             keyboardType: TextInputType.phone,
-                            isLTR: true, // شماره موبایل چپ‌چین بهتر است
+                            isLTR: true, 
                           ),
                           const SizedBox(height: 20),
                           _buildCustomTextField(
@@ -123,7 +123,7 @@ class _ProfileupdateviewState extends State<Profileupdateview> {
                             label: "پست الکترونیک (ایمیل)",
                             icon: Icons.email_outlined,
                             keyboardType: TextInputType.emailAddress,
-                            isLTR: true, // ایمیل حتماً باید چپ‌چین باشد
+                            isLTR: true, 
                           ),
                         ],
                       ),
@@ -131,7 +131,7 @@ class _ProfileupdateviewState extends State<Profileupdateview> {
 
                     const SizedBox(height: 30),
 
-                    // ۳. دکمه ذخیره اطلاعات
+                    
                     InkWell(
                       onTap: _isSaving
                           ? null
@@ -144,7 +144,7 @@ class _ProfileupdateviewState extends State<Profileupdateview> {
                         height: 60,
                         decoration: BoxDecoration(
                           color:
-                              Colors.green.shade600, // رنگ سبز برای اکشن مثبت
+                              Colors.green.shade600, 
                           borderRadius: BorderRadius.circular(20),
                           boxShadow: [
                             BoxShadow(
@@ -182,7 +182,7 @@ class _ProfileupdateviewState extends State<Profileupdateview> {
     );
   }
 
-  // متد کمکی برای ساخت فیلدهای متنی با استایل یکپارچه و زیبا
+  
   Widget _buildCustomTextField({
     required TextEditingController controller,
     required String label,
@@ -196,7 +196,7 @@ class _ProfileupdateviewState extends State<Profileupdateview> {
         controller: controller,
         keyboardType: keyboardType,
         style: TextStyle(
-            fontFamily: "Lalezar", // فونت را بر اساس نیاز تغییر دهید
+            fontFamily: "Lalezar", 
             fontSize: 16,
             color: Colors.black87),
         decoration: InputDecoration(
@@ -208,7 +208,7 @@ class _ProfileupdateviewState extends State<Profileupdateview> {
           ),
           prefixIcon: Icon(icon, color: Colors.grey.shade500),
           filled: true,
-          fillColor: const Color(0xfff8f9fa), // پس‌زمینه ملایم برای فیلد
+          fillColor: const Color(0xfff8f9fa), 
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
           border: OutlineInputBorder(
@@ -234,18 +234,18 @@ class _ProfileupdateviewState extends State<Profileupdateview> {
       customerDetailsModel.id = DateTime.now().millisecondsSinceEpoch;
     }
 
-    // ۱. بروزرسانی اطلاعات اصلی
+    
     customerDetailsModel.firstName = _firstNameController.text;
     customerDetailsModel.lastName = _lastNameController.text;
     customerDetailsModel.email = _emailController.text;
 
-    // ۲. بروزرسانی ایمن بخش Shipping (بدون حذف شدن آدرس‌های موجود)
+    
     customerDetailsModel.shipping ??= Shipping();
     customerDetailsModel.shipping!.firstName = _firstNameController.text;
     customerDetailsModel.shipping!.lastName = _lastNameController.text;
     customerDetailsModel.shipping!.phone = _phoneController.text;
 
-    // ۳. بروزرسانی ایمن بخش Billing (بدون حذف شدن آدرس‌های موجود)
+    
     customerDetailsModel.billing ??= Billing();
     customerDetailsModel.billing!.firstName = _firstNameController.text;
     customerDetailsModel.billing!.lastName = _lastNameController.text;

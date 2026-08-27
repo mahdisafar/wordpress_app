@@ -231,13 +231,13 @@ class _OrdersPageState extends State<OrdersPage> {
               children: [
                 const SizedBox(height: 10.0),
 
-                // نمایش وضعیت سفارش
+                
                 orderStatus(order.status.toString()),
 
                 const Divider(color: Colors.black12, thickness: 1),
                 const SizedBox(height: 15.0),
 
-                // ردیف شماره سفارش
+                
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -264,7 +264,7 @@ class _OrdersPageState extends State<OrdersPage> {
 
                 const SizedBox(height: 12.0),
 
-                // ردیف تاریخ سفارش
+                
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [

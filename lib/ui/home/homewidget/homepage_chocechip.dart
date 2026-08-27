@@ -36,12 +36,12 @@ class _HomepageChocechipState extends State<HomepageChocechip> {
                   color: Constants.boxColor,
                   border: Border.all(color: Colors.grey[300]!),
                   borderRadius:
-                      BorderRadius.circular(20), // از ۱۵ به ۱۲ تغییر کرد
+                      BorderRadius.circular(20), 
                 ),
-                // پدینگ داخلی رو از ۸ به ۶ کم کردم
+                
                 padding: const EdgeInsets.all(6),
                 width: context.width,
-                // ۱. ارتفاع رو از ۶۰ به ۵۴ رسوندم (۱۰٪ کاهش)
+                
                 height: 54,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
@@ -51,8 +51,8 @@ class _HomepageChocechipState extends State<HomepageChocechip> {
                     bool isSelected = index == selectedIndex;
                     if (widget.isloading) {
                       return ShimmerLoading.rect(
-                        width: 80, // یه عرض ثابت برای چیپس‌ها
-                        height: 35, // ارتفاع متناسب با طراحی
+                        width: 80, 
+                        height: 35, 
                         shapeBorder: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(20),
                         ),
@@ -88,7 +88,7 @@ class _HomepageChocechipState extends State<HomepageChocechip> {
                       ),
                     );
                   },
-                  // فاصله بین آیتم‌ها رو هم کمی کمتر کردم
+                  
                   separatorBuilder: (context, index) =>
                       const SizedBox(width: 6),
                 ),

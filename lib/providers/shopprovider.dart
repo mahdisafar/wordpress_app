@@ -46,7 +46,7 @@ class Shopprovider extends ChangeNotifier {
 
   bool __noInternet = false;
 
-  // Getter برای خواندن متغیر در UI
+  
   bool get noInternet => __noInternet;
 
   set _noInternet(bool value) {
@@ -93,7 +93,7 @@ class Shopprovider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // محاسبه محاسبه ایمن قیمت کل بدون ریسک Crash روی Null
+  
   int get totalprice {
     if (_cartitems.isEmpty) return 0;
     double total = 0;

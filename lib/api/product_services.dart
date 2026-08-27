@@ -33,7 +33,7 @@ class ProductServices {
     dio.options.connectTimeout = const Duration(seconds: 30);
     dio.options.receiveTimeout = const Duration(seconds: 30);
 
-    // دور زدن خطای SSL
+    
     (dio.httpClientAdapter as IOHttpClientAdapter).createHttpClient = () {
       HttpClient client = HttpClient();
       client.badCertificateCallback =
@@ -43,13 +43,13 @@ class ProductServices {
 
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) {
-        // ۱. اگر مسیر لاگین است
+        
         if (options.path.contains('jwt-auth/v1/token')) {
           print("====== [LOGIN REQUEST] ======");
           return handler.next(options);
         }
 
-        // ۲. اگر درخواست نیاز به توکن JWT دارد (مثل سبد خرید)
+        
         if (options.extra['requiresAuth'] == true) {
           Loginmodal? user = SessionManager().currentUser;
           if (user != null && user.token != null) {
@@ -57,7 +57,7 @@ class ProductServices {
             print("====== [AUTH REQUEST] Using Bearer Token ======");
           }
         } else {
-          // ۳. برای بقیه درخواست‌ها (محصولات، دسته‌بندی‌ها و سفارشات نیتیو ووکامرس)
+          
           options.queryParameters.addAll({
             'consumer_key': Woocomercinfo.consumerkey,
             'consumer_secret': Woocomercinfo.consumersecret,
@@ -274,14 +274,14 @@ class ProductServices {
     }
   }
 
-  // ✅ متد ساخت سفارش: ارسال با Consumer Keys + ست کردن customer_id
+  
   Future<OrderModel> createOrder(OrderModel model) async {
     int userID = SessionManager().currentUserId;
     if (userID == 0) {
       throw AppException(message: "ابتدا وارد حساب کاربری خود شوید");
     }
 
-    // ست کردن آیدی کاربر روی مدل سفارش
+    
     model.customerId = userID.toString();
 
     try {

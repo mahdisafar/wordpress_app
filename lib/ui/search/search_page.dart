@@ -155,7 +155,7 @@ class _SearchPageState extends State<SearchPage> {
                                       return ShimmerLoading.rect(
                                         height: context.height * 0.40,
                                         width: context.width * 0.40,
-                                        // تبدیل BorderRadius به ShapeBorder
+                                        
                                         shapeBorder: RoundedRectangleBorder(
                                           borderRadius:
                                               BorderRadius.circular(15),
@@ -172,7 +172,7 @@ class _SearchPageState extends State<SearchPage> {
                                   },
                                   childCount: isLoading
                                       ? 2
-                                      : products.length, // تعداد محصولات
+                                      : products.length, 
                                 ),
                               ),
                             ),
@@ -188,7 +188,7 @@ class _SearchPageState extends State<SearchPage> {
   }
 }
 
-// این ویجت را در سطح فایل قرار داده بودید که فرمت آن نیز اصلاح شد
+
 Widget _build(IconData? icon, String sort) {
   return Row(
     children: [

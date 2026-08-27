@@ -22,7 +22,7 @@ class _CardPageState extends State<CardPage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final shop = context.read<Shopprovider>();
-      // ✅ فقط در صورتی از سرور بگیرید که حافظه محلی سبد خرید خالی باشد
+      
       if (shop.cartitems.isEmpty) {
         await shop.fetchCartItems();
       }
@@ -60,7 +60,7 @@ class _CardPageState extends State<CardPage> {
 
   Widget _buildContent(
       Shopprovider shop, List<CartItem> items, bool isLoading) {
-    // ۱. حالت بارگذاری (Shimmer)
+    
     if (isLoading && items.isEmpty) {
       return SliverPadding(
         padding: const EdgeInsets.all(10),
@@ -81,7 +81,7 @@ class _CardPageState extends State<CardPage> {
       );
     }
 
-    // ۲. حالت سبد خرید خالی
+    
     if (items.isEmpty) {
       return SliverFillRemaining(
         hasScrollBody: false,
@@ -104,7 +104,7 @@ class _CardPageState extends State<CardPage> {
       );
     }
 
-    // ۳. نمایش لیست سبد خرید
+    
     return SliverPadding(
       padding: const EdgeInsets.only(top: 10, left: 10, right: 10, bottom: 120),
       sliver: SliverList(

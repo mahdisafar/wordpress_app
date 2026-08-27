@@ -41,29 +41,29 @@ class _BoxcatState extends State<Boxcat> {
               alignment: Alignment.center,
               children: [
                 Positioned(
-                  top: 30, // موقعیت محاسبه شده از پایین (افزایش یافته)
-                  left: 5, // فاصله از چپ
+                  top: 30, 
+                  left: 5, 
                   right: 5,
                   child: Icon(
-                    Icons.verified_user_rounded, // آیکون مورد نظر شما
-                    size: 120, // اندازه آیکون محاسبه شده (افزایش یافته)
+                    Icons.verified_user_rounded, 
+                    size: 120, 
                     color: Constants.primaryColor,
                   ),
                 ),
-                // متن "رمان"
+                
                 Positioned(
-                  bottom: 30, // موقعیت محاسبه شده از پایین (افزایش یافته)
-                  left: 5, // فاصله از چپ
-                  right: 5, // فاصله از راست
+                  bottom: 30, 
+                  left: 5, 
+                  right: 5, 
                   child: Text(
                     "رمان",
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontFamily: "Lalezar", // فونت مورد نظر شما
-                      fontSize: 20, // اندازه فونت محاسبه شده (افزایش یافته)
+                      fontFamily: "Lalezar", 
+                      fontSize: 20, 
                       color: Constants.blackColor,
                     ),
-                    // overflow: TextOverflow.ellipsis, // اگر متن بلند بود، نمایش ...
+                    
                   ),
                 ),
               ],

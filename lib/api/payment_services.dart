@@ -14,7 +14,7 @@ class PaymentServices {
     dio.options.connectTimeout = const Duration(seconds: 30);
     dio.options.receiveTimeout = const Duration(seconds: 30);
 
-    // این بخش برای دور زدن خطای SSL و گواهی‌های نامعتبر است
+    
     (dio.httpClientAdapter as IOHttpClientAdapter).createHttpClient = () {
       HttpClient client = HttpClient();
       client.badCertificateCallback =
@@ -35,8 +35,8 @@ class PaymentServices {
         print("Type: ${e.type}");
         print("Message: ${e.message}");
         print("Response: ${e.response}");
-        print("Error object: ${e.error}"); // ← این مهمه
-        print("Error type: ${e.error?.runtimeType}"); // ← این هم
+        print("Error object: ${e.error}"); 
+        print("Error type: ${e.error?.runtimeType}"); 
         return handler.next(e);
       },
     ));
@@ -52,20 +52,20 @@ class PaymentServices {
         err.type == DioExceptionType.unknown;
   }
 
-  // نکته مهم: استفاده از Never به جای void
+  
   Never _handleDioError(DioException e) {
-    // ۱. بررسی خطاهای فیزیکی شبکه (تایم‌اوت، قطع اتصال)
+    
     bool isNetwork = _isNetworkError(e);
 
-    // ۲. بررسی خطای ۵۰۰ دیتابیس وردپرس (حتی اگر اینترنت وصل باشد)
-    // اگر دیتابیس وردپرس قطع باشد، پاسخ حاوی عبارت "wp_die" یا "خطا در برقراری ارتباط" است
+    
+    
     if (e.response != null && e.response?.statusCode == 500) {
       String responseString = e.response?.data.toString() ?? "";
       if (responseString.contains("wp_die") ||
           responseString.contains("database") ||
           responseString.contains("پایگاه‌داده")) {
         isNetwork =
-            true; // این را به عنوان خطای شبکه تلقی می‌کنیم تا UI رفرش شود
+            true; 
       }
     }
 
@@ -74,7 +74,7 @@ class PaymentServices {
           message: "مشکل در اتصال به سرور یا دیتابیس. لطفا دوباره تلاش کنید.",
           isNetworkError: true);
     } else {
-      // سایر خطاهای معمولی سرور (مثل ۴۰۴ یا ۴۰۱)
+      
       throw AppException(
           message: "خطای سرور: ${e.response?.statusCode ?? 'نامشخص'}",
           isNetworkError: false);

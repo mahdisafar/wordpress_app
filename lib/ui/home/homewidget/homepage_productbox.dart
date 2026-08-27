@@ -26,18 +26,18 @@ class productslist extends StatefulWidget {
 class _productslistState extends State<productslist> {
   @override
   Widget build(BuildContext context) {
-    return // ۱. استفاده از SliverToBoxAdapter چون کل لیست افقی یک قطعه در اسکرول عمودی صفحه است
+    return 
         Padding(
       padding: const EdgeInsets.only(top: 12, bottom: 10),
       child: SizedBox(
-        // ۲. حتماً ارتفاع ثابت بده تا فلاتر گیج نشه
+        
         height: context.height * 0.40,
         child: ListView.separated(
           padding: const EdgeInsets.symmetric(horizontal: 10),
-          scrollDirection: Axis.horizontal, // ۳. اسکرول افقی
-          physics: const BouncingScrollPhysics(), // حس نرمی آیفونی
+          scrollDirection: Axis.horizontal, 
+          physics: const BouncingScrollPhysics(), 
 
-          // ۴. این پارامتر اسکرول رو به شدت روون می‌کنه
+          
           cacheExtent: 1000,
 
           itemCount: widget.isloading && widget.products.isEmpty
@@ -50,7 +50,7 @@ class _productslistState extends State<productslist> {
             if (widget.isloading && widget.products.isEmpty) {
               return ShimmerLoading.rect(
                 height: context.height * 0.40,
-                width: context.width * 0.45, // عرض باکس شیمر
+                width: context.width * 0.45, 
                 shapeBorder: RoundedRectangleBorder(
                   borderRadius:
                       widget.borderRadius ?? BorderRadius.circular(15),
@@ -59,7 +59,7 @@ class _productslistState extends State<productslist> {
             }
 
             return CustomProductViewBox(
-              // ۵. کلید برای جلوگیری از چشمک زدن
+              
               key: ValueKey(widget.products[index].id),
               borderRadius: BorderRadius.circular(15),
               product: widget.products[index],

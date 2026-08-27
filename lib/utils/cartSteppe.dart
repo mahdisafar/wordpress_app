@@ -22,13 +22,13 @@ class CartStepper extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        // ۱. باکس اصلی استپر
+        
         Container(
-          height: widgetHeight, // قفل کردن ارتفاع برای جلوگیری از دفورمه شدن
+          height: widgetHeight, 
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius:
-                BorderRadius.circular(20), // لبه‌های کاملاً گرد (کپسولی)
+                BorderRadius.circular(20), 
             border: Border.all(
               color: isLoading
                   ? Colors.grey.withOpacity(0.2)
@@ -40,7 +40,7 @@ class CartStepper extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // دکمه منفی
+              
               _buildBtn(
                 Icons.remove_rounded,
                 () => quantity > 1 ? onValueChange(quantity - 1) : null,
@@ -48,7 +48,7 @@ class CartStepper extends StatelessWidget {
                 height: widgetHeight,
               ),
 
-              // بخش وسط: عدد یا لودینگ
+              
               Container(
                 width: 32.0,
                 alignment: Alignment.center,
@@ -67,7 +67,7 @@ class CartStepper extends StatelessWidget {
                       ),
               ),
 
-              // دکمه مثبت
+              
               _buildBtn(
                 Icons.add_rounded,
                 () => onValueChange(quantity + 1),
@@ -79,13 +79,13 @@ class CartStepper extends StatelessWidget {
 
         const SizedBox(width: 12.0),
 
-        // ۲. دکمه سطل آشغال
+        
         _buildTrashBtn(() => onValueChange(0), height: widgetHeight),
       ],
     );
   }
 
-  // ویجت سطل آشغال با ابعاد ثابت
+  
   Widget _buildTrashBtn(VoidCallback onTap, {required double height}) {
     return Material(
       color: Colors.transparent,
@@ -94,24 +94,24 @@ class CartStepper extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         child: Container(
           height: height,
-          width: height, // عرض و طول برابر برای مربع شدن کامل
+          width: height, 
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            // رنگ پس زمینه دکمه حذف
+            
             color: Colors.redAccent.withOpacity(0.12),
             borderRadius: BorderRadius.circular(10),
           ),
           child: Icon(
             Icons.delete_outline_rounded,
             color: isLoading ? Colors.grey.shade400 : Colors.redAccent.shade400,
-            size: 20.0, // سایز ظریف آیکون
+            size: 20.0, 
           ),
         ),
       ),
     );
   }
 
-  // دکمه‌های استپر با سایز ثابت کلیک‌پذیر
+  
   Widget _buildBtn(IconData icon, VoidCallback? onTap,
       {bool enabled = true, required double height}) {
     return Material(
@@ -121,7 +121,7 @@ class CartStepper extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         child: SizedBox(
           height: height,
-          width: 32.0, // فضای کلیک (Touch Target) استاندارد
+          width: 32.0, 
           child: Center(
             child: Icon(
               icon,

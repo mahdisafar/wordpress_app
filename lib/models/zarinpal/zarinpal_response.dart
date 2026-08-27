@@ -5,7 +5,7 @@ class ZarinpalResponse {
   ZarinpalResponse({this.data, this.errors});
 
   factory ZarinpalResponse.fromJson(Map<String, dynamic> json) {
-    // حل باگ معروف زرین‌پال: اگر دیتا لیست خالی بود، آن را null در نظر بگیر
+    
     ZarinpalData? parsedData;
     if (json["data"] != null && json["data"] is Map<String, dynamic>) {
       parsedData = ZarinpalData.fromJson(json["data"]);
@@ -13,7 +13,7 @@ class ZarinpalResponse {
 
     return ZarinpalResponse(
       data: parsedData,
-      // اطمینان از اینکه errors حتما یک لیست است
+      
       errors: json["errors"] is List ? json["errors"] : [],
     );
   }
@@ -25,9 +25,9 @@ class ZarinpalData {
 
   final String? authority;
 
-  // فیلدهای مخصوص مرحله دوم (اعتبارسنجی یا Verify)
-  final int? refId; // شماره پیگیری (بسیار مهم)
-  final String? cardPan; // شماره کارت ماسک شده مثل 502229******5995
+  
+  final int? refId; 
+  final String? cardPan; 
   final String? cardHash;
   final String? feeType;
   final int? fee;

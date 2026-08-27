@@ -45,7 +45,7 @@ class Billing {
   String? address1;
   String? address2;
   String? city;
-  String? postCode; // اسم متغیر در دارت می‌تواند هرچیزی باشد (camelCase خوبه)
+  String? postCode; 
   String? country;
   String? email;
   String? phone;
@@ -69,7 +69,7 @@ class Billing {
     address2 = json['address_2'];
     city = json['city'];
 
-    // اصلاح شد: c کوچک در postcode (دقیقا مطابق ساختار ووکامرس)
+    
     postCode = json['postcode'];
 
     country = json['country'];
@@ -85,7 +85,7 @@ class Billing {
     data['address_2'] = address2;
     data['city'] = city;
 
-    // اصلاح شد: c کوچک در postcode برای ارسال به سرور
+    
     data['postcode'] = postCode;
 
     data['country'] = country;

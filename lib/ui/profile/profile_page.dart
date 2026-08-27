@@ -72,7 +72,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ),
 
-                // ۲. بخش اطلاعات کاربری و اعتبار
+                
                 Container(
                   width: context.width * 0.9,
                   padding: const EdgeInsets.symmetric(vertical: 20),
@@ -92,11 +92,11 @@ class _ProfilePageState extends State<ProfilePage> {
                                   user.avatarURL!,
                                   errorBuilder: (context, error, stackTrace) =>
                                       const Icon(Icons.person,
-                                          size: 40), // اگر لینک عکس خراب بود
+                                          size: 40), 
                                 ),
                               )
                             : const Icon(Icons.person,
-                                size: 40), // اگر کلاً عکسی نداشت
+                                size: 40), 
                       ),
                       const SizedBox(height: 10),
                       (user.billing?.phone ?? "شماره وارد نشده")
@@ -120,7 +120,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
                 const SizedBox(height: 20),
 
-                // ۳. لیست منوها
+                
                 Container(
                   width: context.width * 0.9,
                   padding: const EdgeInsets.symmetric(vertical: 10),
@@ -169,7 +169,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
                 const SizedBox(height: 20),
 
-                // ۴. دکمه خروج
+                
                 InkWell(
                   onTap: () {
                     Customdialog.showMessage(
@@ -210,7 +210,7 @@ class _ProfilePageState extends State<ProfilePage> {
     });
   }
 
-  // متد کمکی برای ساخت ردیف‌های منو
+  
   Widget _buildMenuItem(
     IconData icon,
     String title,

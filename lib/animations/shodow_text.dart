@@ -33,7 +33,7 @@ class _ShadowTextState extends State<ShadowText> with TickerProviderStateMixin {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // ویجت متن با افکت محو أو بازشده
+          
           AnimatedSize(
             //??
             duration: const Duration(milliseconds: 300),
@@ -43,7 +43,7 @@ class _ShadowTextState extends State<ShadowText> with TickerProviderStateMixin {
 
           const SizedBox(height: 8),
 
-          // دکمه بیشتر در وسط
+          
           Align(
             alignment: Alignment.center,
             child: TextButton(
@@ -66,7 +66,7 @@ class _ShadowTextState extends State<ShadowText> with TickerProviderStateMixin {
   }
 }
 
-// متن کوتاه با محو شدن پایین
+
 class _FadedText extends StatelessWidget {
   final String text;
   final Color background;
@@ -89,7 +89,7 @@ class _FadedText extends StatelessWidget {
       ).createShader(bounds),
       blendMode: BlendMode.dstIn,
       child: SizedBox(
-        height: 70, // تقریباً ۲ خط
+        height: 70, 
         child: Text(
           text,
           softWrap: true,
@@ -107,7 +107,7 @@ class _FadedText extends StatelessWidget {
   }
 }
 
-// حالت باز‌شده بدون سایه
+
 class _FullText extends StatelessWidget {
   final String text;
 

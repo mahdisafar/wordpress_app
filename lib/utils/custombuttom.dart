@@ -17,7 +17,7 @@ class BuildCustomButton extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(
-              4.0), // اگه صفر بدی کاملاً نوک‌تیز می‌شه، ۴ کمی نرمه
+              4.0), 
         ),
         elevation: 8.0,
         backgroundColor: Constants.primaryColor,

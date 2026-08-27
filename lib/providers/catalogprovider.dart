@@ -18,7 +18,7 @@ class Catalogprovider extends ChangeNotifier {
 
   bool __noInternet = false;
 
-  // Getter برای خواندن متغیر در UI
+  
   bool get noInternet => __noInternet;
 
   set _noInternet(bool value) {

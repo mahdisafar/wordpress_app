@@ -9,11 +9,11 @@ import 'package:wordpress_app/utils/extensions.dart';
 import '../../../animations/shimmerLoading.dart';
 import '../../../constants/constanst.dart';
 import '../../../models/woocomerce/addtocart_request_modal.dart';
-import '../../../models/woocomerce/cart_response_modal.dart'; // اضافه شد
+import '../../../models/woocomerce/cart_response_modal.dart'; 
 import '../../../providers/shopprovider.dart';
 
 class CartItems extends StatefulWidget {
-  // 👈 مهم: ورودی صفحه تغییر کرد به CartItem کامل
+  
   final CartItem cartItem;
   final void Function() remove;
   final bool isLoading;
@@ -61,7 +61,7 @@ class _CartItemsState extends State<CartItems> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(10),
                       child: CachedNetworkImage(
-                        // 👈 استفاده مستقیم از عکس داخل مدل CartItem
+                        
                         imageUrl: widget.cartItem.thumbnail ?? "",
                         fit: BoxFit.cover,
                         memCacheWidth: 250,
@@ -77,13 +77,13 @@ class _CartItemsState extends State<CartItems> {
                   Padding(
                     padding: const EdgeInsets.only(right: 20),
                     child: CartStepper(
-                      // 👈 استفاده مستقیم از تعداد
+                      
                       quantity: widget.cartItem.quantity ?? 1,
                       isLoading: widget.isLoading,
                       onValueChange: (newVal) {
                         if (newVal == 0) {
                           widget
-                              .remove(); // به پدر خبر می‌دهد که انیمیشن حذف را شروع کند
+                              .remove(); 
                         }
                         context.read<Shopprovider>().addTocart(CartProducts(
                               productId: widget.cartItem.productId,
@@ -100,7 +100,7 @@ class _CartItemsState extends State<CartItems> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const SizedBox(height: 15),
-                    // 👈 استفاده مستقیم از نام محصول داخل مدل CartItem
+                    
                     "${widget.cartItem.productName}".toText(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
@@ -110,7 +110,7 @@ class _CartItemsState extends State<CartItems> {
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         Text(
-                          // 👈 استفاده از قیمت داخل سبد خرید
+                          
                           "${widget.cartItem.productRegularPrice}".farsiNumber,
                           style: const TextStyle(
                               fontFamily: "IranYekan",

@@ -137,34 +137,34 @@ class _PaymentOptionState extends State<PaymentOption> {
                     // ZARINPAL
                     BuildClickPaymentMethod(
                       assetImageUrl: 'assets/images/zarin.png',
-                      // در ویجت BuildClickPaymentMethod مربوط به زرین پال
+                      
 
                       onPressed: () async {
-                        // ۱. کلمه await اینجا معجزه می‌کند.
-                        // برنامه دقیقاً در همین خط متوقف می‌شود تا زمانی که کار zarinpalClick تمام شود
-                        // (در طول این مدت، پرووایدر شما isLoading را true کرده و ThreeDotWaiting نشان داده می‌شود)
+                        
+                        
+                        
                         await context.read<Paymentprovider>().zarinpalClick();
 
-                        // ۲. بعد از اینکه جواب زرین‌پال آمد، چک می‌کنیم که کاربر هنوز تو این صفحه هست یا نه
+                        
                         if (!mounted) return;
 
-                        // ۳. حالا اتوریتی جدید را از پرووایدر می‌گیریم
+                        
                         final currentAuthority =
                             context.read<Paymentprovider>().authority;
                         print("currentAuthority : $currentAuthority");
-                        // ۴. چک می‌کنیم که اتوریتی با موفقیت دریافت شده باشد (خالی نباشد)
+                        
                         if (currentAuthority.isNotEmpty) {
-                          // ۵. حالا که مطمئنیم دستمان پر است، صفحه WebView را باز می‌کنیم
+                          
                           Navigator.push(context, MaterialPageRoute(
                               builder: (BuildContext context) {
                             return ZarinpalPayment(
                               authority:
-                                  currentAuthority, // ارسال اتوریتی واقعی و پر شده
+                                  currentAuthority, 
                             );
                           }));
                         } else {
-                          // ۶. اگر اتوریتی خالی بود (مثلا اینترنت قطع بود یا زرین پال ارور داد)
-                          // اینجا به کاربر پیام می‌دهیم
+                          
+                          
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
                               content: Text(

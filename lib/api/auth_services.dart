@@ -102,71 +102,11 @@ class Auhtservices {
         options: Options(headers: {
           "Content-Type": "application/json",
           "User-Agent": "PostmanRuntime/7.29.2",
-          "Accept": "*/*",
+          "Accept": "**",
         }),
       );
 
-      if (response.statusCode == 201) {
-        return {"success": true, "message": "خوش آمدید! ثبت نام موفق بود."};
-      }
-      return {"success": false, "message": "خطای ناشناخته در ثبت نام"};
-    } on DioException catch (e) {
-      if (_isNetworkError(e)) {
-        return {
-          "success": false,
-          "message": "عدم اتصال به اینترنت. لطفا اتصال خود را بررسی کنید."
-        };
-      }
-
-      if (e.response != null) {
-        // ۱. بررسی می‌کنیم که آیا پاسخ سرور JSON (Map) است یا خیر
-        if (e.response?.data is Map) {
-          Map<String, dynamic> data = e.response!.data;
-          String errorCode = data['code']?.toString() ?? "";
-
-          if (errorCode == "registration-error-email-exists") {
-            return {"success": false, "message": "این ایمیل قبلاً ثبت شده!"};
-          } else if (errorCode == "registration-error-username-exists") {
-            return {"success": false, "message": "نام کاربری تکراری است!"};
-          } else {
-            return {
-              "success": false,
-              "message": data['message']?.toString() ?? "خطای سرور رخ داد."
-            };
-          }
-        } else {
-          return {
-            "success": false,
-            "message":
-                "پاسخ نامعتبر از سرور (کد خطا: ${e.response?.statusCode})"
-          };
-        }
-      }
-
-      return {"success": false, "message": "خطای نامشخص در ارتباط با سرور"};
-    } catch (e) {
-      return {"success": false, "message": "خطای غیرمنتظره رخ داد."};
-    }
-  }
-
-  // ==========================================
-  // متد ورود کاربر (لاگین)
-  // ==========================================
-  Future<Map<String, dynamic>> login(Loginmodal model) async {
-    try {
-      debugPrint("LOGIN DATA: ${model.useremail} / ${model.password}");
-      var response = await getCustomDio(null).post(
-        Woocomercinfo.tokenURL,
-        data: model.toJson(),
-        options:
-            Options(contentType: "application/x-www-form-urlencoded", headers: {
-          "Content-Type": "application/json",
-          "User-Agent": "PostmanRuntime/7.29.2",
-          "Accept": "*/*",
-        }),
-      );
-
-      // کد 200 یعنی درخواست موفق
+      
       if (response.statusCode == 200) {
         debugPrint("RAW LOGIN RESPONSE: ${response.data}");
         var loginResponse = Loginmodal.fromJson(response.data);
@@ -178,7 +118,7 @@ class Auhtservices {
 
       return {"success": false, "message": "خطای ناشناخته در ورود"};
     } on DioException catch (e) {
-      // بررسی قطعی اینترنت
+      
       if (_isNetworkError(e)) {
         return {
           "success": false,
@@ -246,7 +186,7 @@ class Auhtservices {
     }
     try {
       var response = await getCustomDio(null).get(
-        "${Woocomercinfo.addressesURL}/$userID", // اضافه شدن اسلش مهم است!
+        "${Woocomercinfo.addressesURL}/$userID", 
         options: Options(extra: {
           "requiresAuth": true
         }, headers: {
@@ -254,7 +194,7 @@ class Auhtservices {
         }),
       );
       if (response.statusCode == 200) {
-        // پلاگین در حالت GET مستقیماً یک آرایه برمی‌گرداند
+        
         return (response.data as List)
             .map((p) => CustomerDetailsModel.fromJson(p))
             .toList();

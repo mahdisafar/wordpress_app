@@ -9,9 +9,9 @@ class Homeappbar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(
-          top: 40, left: 15, right: 15), // پدینگ برای دوری از ناچ گوشی
+          top: 40, left: 15, right: 15), 
       child: Container(
-        height: 65, // ارتفاع منطقی برای نوار بالا
+        height: 65, 
         padding: const EdgeInsets.symmetric(horizontal: 20),
         decoration: BoxDecoration(
           color: Colors.transparent,
@@ -33,6 +33,6 @@ class Homeappbar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  // اگر سرچ‌باکس رو برداشتی ۸۰ خوبه، اگه باشه باید بذاری روی ۱۸۰ مثلا
+  
   Size get preferredSize => const Size.fromHeight(180);
 }

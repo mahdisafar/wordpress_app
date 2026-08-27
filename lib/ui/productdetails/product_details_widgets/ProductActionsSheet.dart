@@ -81,9 +81,9 @@ class _ProductActionsSheetState extends State<ProductActionsSheet> {
                       child: _buildbody(
                         context: context,
                         currentQty: currentQty,
-                        isLoading: loading, // متغیر لودینگ به درستی پاس داده شد
+                        isLoading: loading, 
                         hasNoInternet:
-                            hasNoInternet, // متغیر قطعی نت به درستی پاس داده شد
+                            hasNoInternet, 
                         onTapAdd: () {
                           if (SessionManager().isLoggedIn) {
                             shop.addTocart(CartProducts(
@@ -101,7 +101,7 @@ class _ProductActionsSheetState extends State<ProductActionsSheet> {
                           quantity: newVal,
                         )),
                         onTapReload: () => shop.addTocart(CartProducts(
-                          // رفع باگ سینتکس تابع تو در تو
+                          
                           productId: widget.product.id,
                           quantity: 1,
                         )),
@@ -136,7 +136,7 @@ class _ProductActionsSheetState extends State<ProductActionsSheet> {
   }
 }
 
-// توابع کمکی با پارامترهای نام‌گذاری شده (برای جلوگیری از جابجا شدن متغیرها)
+
 Widget _buildbody({
   required BuildContext context,
   required int currentQty,

@@ -24,13 +24,13 @@ class _ProductsactionsheettempState extends State<Productsactionsheettemp> {
       height: context.height * 0.47,
       decoration: BoxDecoration(
         color: Constants.primaryColor
-            .withValues(alpha: 0.5), // بک‌گراند شیشه‌ای که گفتی
+            .withValues(alpha: 0.5), 
         borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         border: Border.all(color: Colors.white.withOpacity(0.2)),
       ),
       child: Column(
         children: [
-          // بخش ۱: توضیحات (اسکرول شونده)
+          
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(top: 20, right: 10, left: 10),
@@ -100,7 +100,7 @@ class _ProductsactionsheettempState extends State<Productsactionsheettemp> {
             ),
           ),
 
-          // بخش ۲: نوار خرید (ثابت در پایین)
+          
           SizedBox(
             height: 80,
             width: context.width * 0.9,
@@ -108,7 +108,7 @@ class _ProductsactionsheettempState extends State<Productsactionsheettemp> {
               textDirection: TextDirection.rtl,
               child: Row(
                 children: [
-                  // دکمه سبز خرید
+                  
                   Consumer<Shopprovider>(builder: (context, shop, child) {
                     final currentQty = shop.getProductQuantity(1);
                     final bool loading = shop.isLoading(LoadingKeys.addcart);
@@ -130,7 +130,7 @@ class _ProductsactionsheettempState extends State<Productsactionsheettemp> {
                     );
                   }),
                   const SizedBox(width: 40),
-                  // نمایش قیمت
+                  
                 ],
               ),
             ),
@@ -143,22 +143,22 @@ class _ProductsactionsheettempState extends State<Productsactionsheettemp> {
 
 Widget _buildbody(BuildContext context, Function(int) onchanged,
     GestureTapCallback ontap, bool isloading, int currentQty) {
-  // اگه اصلاً توی سبد نیست، دکمه خرید رو نشون بده
+  
   if (currentQty == 0) {
-    // اگر در حال لودینگ برای اولین بار بود، لودینگ دکمه رو نشون بده
+    
     return isloading ? _buildload(context) : _buildboxadd(context, ontap);
   }
 
-  // اگه توی سبد هست، فقط استپر رو نشون بده (خود استپر لودینگ داخلی داره)
+  
   return Center(
     child: CartStepper(
-      isLoading: isloading, // لودینگ رو دادیم به داخل استپر
+      isLoading: isloading, 
       quantity: currentQty,
       onValueChange: onchanged,
     ),
   );
 }
-// اگه نبود، دکمه اضافه کردن رو نشون بده
+
 
 Widget _buildboxadd(BuildContext context, GestureTapCallback ontap) {
   return InkWell(
@@ -193,19 +193,19 @@ Widget _buildboxadd(BuildContext context, GestureTapCallback ontap) {
 Widget _buildload(BuildContext context) {
   return Container(
     height: 55,
-    // استفاده از width: double.infinity برای اینکه کل فضای اختصاص داده شده رو پر کنه
+    
     width: double.infinity,
     decoration: BoxDecoration(
-      // رنگ رو با opacity کم می‌کنیم تا حالت غیرفعال و شیک بگیره (رنگ دکمه می‌پره)
+      
       color: Constants.primaryColor.withOpacity(0.7),
       borderRadius: BorderRadius.circular(15),
-      // سایه رو حذف یا خیلی کم‌رنگ می‌کنیم که حالت تخت و فرو رفته القا بشه
+      
     ),
     child: Center(
       child: LoadingAnimationWidget.staggeredDotsWave(
-        // این مدل خیلی جمع‌وجورتره
-        color: Colors.white.withOpacity(0.9), // نقطه‌ها هم یکم شیشه‌ای باشن
-        size: 40, // سایز کلی رو کنترل کن
+        
+        color: Colors.white.withOpacity(0.9), 
+        size: 40, 
       ),
     ),
   );

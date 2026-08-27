@@ -36,7 +36,7 @@ class Paymentprovider extends ChangeNotifier {
 
   int _amount = 0;
 
-  // Getter (برای خواندن مقدار)
+  
   int get amount => _amount;
 
   set amount(int? value) {
@@ -56,11 +56,11 @@ class Paymentprovider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      print("Sending amount to Zarinpal: $amount"); // لاگ مبلغ
+      print("Sending amount to Zarinpal: $amount"); 
       ZarinpalResponse? zarRes = await zarinpal.getAuthority(amount.toString());
 
-      print("Zarinpal Code: ${zarRes?.data?.code}"); // لاگ کد پاسخ
-      print("Zarinpal Authority: ${zarRes?.data?.authority}"); // لاگ آتوریتی
+      print("Zarinpal Code: ${zarRes?.data?.code}"); 
+      print("Zarinpal Authority: ${zarRes?.data?.authority}"); 
 
       if (zarRes?.data?.code == 100) {
         _authority = zarRes!.data!.authority!;
@@ -87,7 +87,7 @@ class Paymentprovider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      // فقط اگر لینک مربوط به بازگشت از زرین‌پال بود عملیات رو انجام بده
+      
       if (url.toString().contains(ZarinpalInfo.zarinpalCallback)) {
         final String authorityurl = url.queryParameters["Authority"].toString();
         final String status = url.queryParameters["Status"].toString();
@@ -133,7 +133,7 @@ class Paymentprovider extends ChangeNotifier {
       _state = HomeState.error;
       _message = "ارور در فرآیند ثبت سفارش: $e";
     } finally {
-      // این قسمت الان حتماً و تحت هر شرایطی اجرا میشه
+      
       _isLoading = false;
       notifyListeners();
     }

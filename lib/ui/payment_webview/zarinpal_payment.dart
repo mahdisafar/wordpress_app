@@ -51,7 +51,7 @@ class _ZarinpalPaymentState extends State<ZarinpalPayment> {
         builder: (context, pay, child) {
           return Stack(
             children: [
-              // وب‌ویو همیشه در درخت ویجت‌ها باقی می‌ماند
+              
               InAppWebView(
                 initialUrlRequest: URLRequest(
                   url: WebUri(paymentUrl),
@@ -104,7 +104,7 @@ class _ZarinpalPaymentState extends State<ZarinpalPayment> {
                 },
               ),
 
-              // لایه لودینگ که بدون حذف وب‌ویو روی آن قرار می‌گیرد
+              
               if (pay.isLoading || _isVerifying)
                 Container(
                   color: Constants.solidGlassColor,

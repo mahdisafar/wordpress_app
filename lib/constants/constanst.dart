@@ -5,10 +5,10 @@ import 'package:intl/intl.dart';
 class Woocomercinfo {
   static String domainName = dotenv.env['WOO_DOMAIN_NAME'] ?? '';
 
-  // URL پایه ووکامرس
+  
   static String baseURL = dotenv.env['WOO_BASE_URL'] ?? '';
 
-  // کلیدهای API
+  
   static String consumerkey = dotenv.env['WOO_CONSUMER_KEY'] ?? '';
   static String consumersecret = dotenv.env['WOO_CONSUMER_SECRET'] ?? '';
 

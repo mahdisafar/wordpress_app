@@ -6,7 +6,7 @@ class ShimmerLoading extends StatelessWidget {
   final double height;
   final ShapeBorder shapeBorder;
 
-  // سازنده برای حالت‌های مختلف (مستطیل، دایره و غیره)
+  
   const ShimmerLoading.rect({
     super.key,
     this.width = double.infinity,
@@ -27,7 +27,7 @@ class ShimmerLoading extends StatelessWidget {
     return Shimmer.fromColors(
       baseColor: Colors.grey[300]!,
       highlightColor: Colors.grey[100]!,
-      period: const Duration(milliseconds: 1500), // سرعت حرکت موج
+      period: const Duration(milliseconds: 1500), 
       child: Container(
         width: width,
         height: height,

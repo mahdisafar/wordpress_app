@@ -26,11 +26,11 @@ class CustomProductViewBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // RepaintBoundary: جلوگیری از رندر مجدد کل صفحه هنگام تغییرات کوچک در این باکس
+    
     return RepaintBoundary(
       child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 200),
-        // FadeTransition: ایجاد انیمیشن محو شدن نرم بین حالت لودینگ و محتوای اصلی
+        
         transitionBuilder: (Widget child, Animation<double> animation) {
           return FadeTransition(opacity: animation, child: child);
         },
@@ -40,12 +40,12 @@ class CustomProductViewBox extends StatelessWidget {
   }
 
   Widget _buildContent(BuildContext context) {
-    // استفاده از مقادیر ورودی height و width یا مقادیر پیش‌فرض
+    
     final double finalWidth = width ?? context.width * 0.40;
     final double finalHeight = height ?? context.height * 0.40;
 
     return Container(
-      key: ValueKey('content_${product.id}'), // کلید یکتا برای AnimatedSwitcher
+      key: ValueKey('content_${product.id}'), 
       height: finalHeight,
       width: finalWidth,
       decoration: BoxDecoration(
@@ -67,7 +67,7 @@ class CustomProductViewBox extends StatelessWidget {
               },
         child: Stack(
           children: [
-            // بخش تصویر محصول
+            
             Positioned(
               top: 10,
               bottom: 120,
@@ -78,7 +78,7 @@ class CustomProductViewBox extends StatelessWidget {
                 child: CachedNetworkImage(
                   imageUrl: product.images?.firstOrNull?.src ?? "",
                   fit: BoxFit.cover,
-                  memCacheWidth: 250, // بهینه‌سازی مصرف رم
+                  memCacheWidth: 250, 
                   placeholder: (context, url) => ShimmerLoading.rect(
                     height: finalHeight,
                   ),
@@ -87,7 +87,7 @@ class CustomProductViewBox extends StatelessWidget {
                 ),
               ),
             ),
-            // بخش نام محصول
+            
             Positioned(
               bottom: 85,
               left: 12,
@@ -98,7 +98,7 @@ class CustomProductViewBox extends StatelessWidget {
                     fontSize: 15, fontWeight: FontWeight.w900, maxLines: 1),
               ),
             ),
-            // بخش قیمت
+            
             Positioned(
               bottom: 20,
               left: 12,

@@ -33,7 +33,7 @@ class _HomepagesearchState extends State<Homepagesearch> {
         child: Container(
           decoration: BoxDecoration(
             color: Constants.glasscolor
-                .withOpacity(0.7), // رنگ پس‌زمینه رو اینجا بده
+                .withOpacity(0.7), 
             borderRadius: BorderRadius.circular(10),
           ),
           child: TextField(
@@ -57,7 +57,7 @@ class _HomepagesearchState extends State<Homepagesearch> {
                       onPressed: () {
                         String currentText = controller.text;
                         if (currentText.isNotEmpty) {
-                          // صدا زدن متد پروایدر با متن داخل فیلد
+                          
                           context
                               .read<Catalogprovider>()
                               .getCatalog(searchKeyword: currentText);
@@ -80,10 +80,10 @@ class _HomepagesearchState extends State<Homepagesearch> {
                 ],
               ),
               contentPadding: EdgeInsets.only(
-                right: 20, // متن و کرسر را ۲۰ پیکسل از سمت راست فاصله می‌دهد
-                left: 15, // فاصله از سمت چپ
-                top: 15, // برای وسط‌چین شدن عمودی
-                bottom: 15, // برای وسط‌چین شدن عمودی
+                right: 20, 
+                left: 15, 
+                top: 15, 
+                bottom: 15, 
               ),
             ),
           ),

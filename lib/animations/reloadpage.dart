@@ -18,7 +18,7 @@ class _ReloadpageState extends State<Reloadpage> {
       backgroundColor: Constants.solidGlassColor,
       body: Stack(
         children: [
-          // بخش اصلی محتوا
+          
           Directionality(
             textDirection: TextDirection.rtl,
             child: Center(
@@ -26,7 +26,7 @@ class _ReloadpageState extends State<Reloadpage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Text(
-                    "خطا در بارگذاری اطلاعات", // متن گویاتر
+                    "خطا در بارگذاری اطلاعات", 
                     textAlign: TextAlign.center,
                     style: TextStyle(
                         color: Colors.black54,
@@ -34,12 +34,12 @@ class _ReloadpageState extends State<Reloadpage> {
                         fontSize: 15),
                   ),
                   const SizedBox(height: 10),
-                  // استفاده از IconButton برای داشتن Hit Test Area بزرگتر
+                  
                   IconButton(
-                    iconSize: 40, // بزرگتر برای راحتی کاربر
+                    iconSize: 40, 
                     onPressed: widget.loading
                         ? null
-                        : widget.onTap, // در حالت لودینگ دکمه غیرفعال می‌شود
+                        : widget.onTap, 
                     icon: Icon(
                       Icons.refresh_rounded,
                       color:
@@ -51,12 +51,12 @@ class _ReloadpageState extends State<Reloadpage> {
             ),
           ),
 
-          // نمایش لودینگ به صورت هوشمند
+          
           if (widget.loading)
             Positioned.fill(
               child: Container(
                 color: Colors
-                    .black12, // یک هاله بسیار کمرنگ برای اینکه کاربر بفهمد صفحه قفل است
+                    .black12, 
                 child: Center(child: ThreeDotWaiting()),
               ),
             ),

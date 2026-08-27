@@ -56,7 +56,7 @@ class _HomepageState extends State<Homepage> {
               bottomNavigationBar: HomepageNavigatorbar(),
               appBar: Homeappbar(),
               body: PopScope(
-                canPop: false, // از خروج خودکار جلوگیری می‌کند
+                canPop: false, 
                 onPopInvokedWithResult: (didPop, result) async {
                   if (didPop) {
                     return;

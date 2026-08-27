@@ -14,7 +14,7 @@ class Weekwriter extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border.all(width: 0.5, color: Colors.grey[400]!),
           borderRadius:
-              BorderRadius.circular(15), // لبه‌ها کمی گردتر برای ابعاد بزرگتر
+              BorderRadius.circular(15), 
           color: Constants.backcolor,
         ),
         width: context.width * 0.9,
@@ -35,17 +35,17 @@ class Weekwriter extends StatelessWidget {
                             boxShadow: [
                               BoxShadow(
                                 color: Constants.primaryColor
-                                    .withOpacity(0.4), // رنگ سایه با شفافیت کم
+                                    .withOpacity(0.4), 
                                 blurRadius:
-                                    10, // میزان محو شدگی (هر چی بیشتر، نرم‌تر)
-                                spreadRadius: 2, // میزان پخش شدن سایه
+                                    10, 
+                                spreadRadius: 2, 
                                 offset: const Offset(
-                                    0, 5), // جابجایی سایه (پایین و مرکز)
+                                    0, 5), 
                               ),
                             ],
                             borderRadius: BorderRadius.circular(25),
                           ),
-                          // ۱۰ درصد از عرض و ارتفاع قبلی کم شد
+                          
                           width: context.width * 0.36,
                           height: context.height * 0.18,
                           child: ClipRRect(
@@ -84,7 +84,7 @@ class Weekwriter extends StatelessWidget {
                         top: 17, bottom: 5, right: 20, left: 20),
                     child: Text(
                       "هاروکی موراکامی نویسنده بزرگ ژاپنی و استاد پیوند واقعیت با دنیای رویاست. آثار او با زبانی ساده، به جستجوی هویت و تنهایی انسان مدرن می‌پردازند و تجربه‌ای منحصربه‌فرد از سفر به اعماق خیال را خلق می‌کنند.",
-                      // استفاده از justify باعث میشه خطوط به غیر از خط آخر کاملاً پر بشن
+                      
                       textAlign: TextAlign.justify,
                       style: TextStyle(
                         fontFamily: "IranYekan",
@@ -106,7 +106,7 @@ class Weekwriter extends StatelessWidget {
                             border: Border.all(
                                 width: 0.5, color: Colors.grey[400]!),
                             borderRadius: BorderRadius.circular(
-                                15), // لبه‌ها کمی گردتر برای ابعاد بزرگتر
+                                15), 
                             color: Constants.backcolor,
                           ),
                           child: ClipRRect(
@@ -127,7 +127,7 @@ class Weekwriter extends StatelessWidget {
                             border: Border.all(
                                 width: 0.5, color: Colors.grey[400]!),
                             borderRadius: BorderRadius.circular(
-                                15), // لبه‌ها کمی گردتر برای ابعاد بزرگتر
+                                15), 
                             color: Constants.backcolor,
                           ),
                           child: ClipRRect(
@@ -148,7 +148,7 @@ class Weekwriter extends StatelessWidget {
                             border: Border.all(
                                 width: 0.5, color: Colors.grey[400]!),
                             borderRadius: BorderRadius.circular(
-                                15), // لبه‌ها کمی گردتر برای ابعاد بزرگتر
+                                15), 
                             color: Constants.backcolor,
                           ),
                           child: ClipRRect(

@@ -4,9 +4,9 @@ import 'package:wordpress_app/utils/extensions.dart';
 
 import '../../../constants/constanst.dart';
 
-// MoreDetails رو ساده کن تا فقط محتوا باشه
+
 class MoreDatails extends StatelessWidget {
-  final String description; // متن رو داینامیک کن
+  final String description; 
   const MoreDatails({super.key, required this.description});
 
   @override

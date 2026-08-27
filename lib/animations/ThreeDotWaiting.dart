@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'dart:ui'; // برای استفاده از ImageFilter
+import 'dart:ui'; 
 import 'package:flutter/material.dart';
 import 'package:wordpress_app/constants/constanst.dart';
 
@@ -31,17 +31,17 @@ class _ThreeDotWaitingState extends State<ThreeDotWaiting>
 
   @override
   Widget build(BuildContext context) {
-    // استفاده از BackdropFilter برای مات کردن پس‌زمینه
+    
     return BackdropFilter(
-      filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5), // میزان مات شدن
+      filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5), 
       child: Container(
         color: Colors.black
-            .withOpacity(0.3), // یک لایه تیره بسیار نازک برای بهتر دیده شدن
+            .withOpacity(0.3), 
         width: double.infinity,
         height: double.infinity,
         child: Center(
           child: Column(
-            mainAxisSize: MainAxisSize.min, // مهم: برای اینکه ستون وسط جمع بشه
+            mainAxisSize: MainAxisSize.min, 
             children: [
               const Text(
                 "لطفا صبر کنید..",
@@ -71,11 +71,11 @@ class _ThreeDotWaitingState extends State<ThreeDotWaiting>
                           child: Transform.translate(
                             offset: Offset(0, -value * 10),
                             child: Container(
-                              width: 12, // کمی بزرگتر برای دید بهتر
+                              width: 12, 
                               height: 12,
                               decoration: const BoxDecoration(
                                 color: Colors
-                                    .white, // رنگ سفید روی پس‌زمینه مات قشنگ‌تره
+                                    .white, 
                                 shape: BoxShape.circle,
                               ),
                             ),

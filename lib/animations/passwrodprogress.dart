@@ -86,15 +86,15 @@ class _PasswrodProgressState extends State<PasswrodProgress>
         ClipRRect(
             borderRadius: BorderRadius.circular(30),
             child: Container(
-              // این کانتینر نقش قاب رو بازی می‌کنه
+              
               decoration: BoxDecoration(
                 borderRadius:
-                    BorderRadius.circular(30), // دقیقاً هم‌اندازه با کلیپ
+                    BorderRadius.circular(30), 
                 border: Border.all(
                   color: color.withValues(
                       alpha:
-                          0.5), // رنگ خط دور (می‌تونی از همان رنگ پسورد استفاده کنی)
-                  width: 2.0, // ضخامت خط
+                          0.5), 
+                  width: 2.0, 
                 ),
               ),
               child: ClipRRect(

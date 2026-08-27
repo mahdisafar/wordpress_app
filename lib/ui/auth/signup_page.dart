@@ -65,7 +65,7 @@ class _SignupPageState extends State<SignupPage> {
     super.dispose();
   }
 
-  // تغییر اصلی ۱: اسکرول مستقیم به انتهای صفحه با تاخیر مناسب برای باز شدن کامل کیبورد
+  
   void _scrollToBottom() {
     Future.delayed(const Duration(milliseconds: 350), () {
       if (_scrollController.hasClients) {
@@ -255,8 +255,8 @@ class _SignupPageState extends State<SignupPage> {
                           ],
                         ),
 
-                        // تغییر اصلی ۲: افزایش ارتفاع فضای خالی پایانی (مثلاً به ۱۵۰)
-                        // این کار اجازه می‌ده که کل انیمیشن و دکمه‌ها کاملاً بالاتر از کیبورد قرار بگیرن
+                        
+                        
                         const SizedBox(height: 180),
                       ],
                     ),

@@ -16,7 +16,7 @@ class HomepageNavigatorbar extends StatefulWidget {
 }
 
 class _HomepageNavigatorbarState extends State<HomepageNavigatorbar> {
-  // ایندکس فعلی برای هندل کردن رنگ (اختیاری)
+  
   int currentIndex = 0;
 
   @override
@@ -28,7 +28,7 @@ class _HomepageNavigatorbarState extends State<HomepageNavigatorbar> {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
           child: Container(
-            // ۱. با تعیین ارتفاع ثابت، سایز کل نوار رو کوچک کردیم
+            
             height: 65,
             decoration: BoxDecoration(
               color: Constants.glasscolor.withOpacity(0.6),
@@ -39,12 +39,12 @@ class _HomepageNavigatorbarState extends State<HomepageNavigatorbar> {
               ),
             ),
             child: BottomNavigationBar(
-              // ۲. حذف لیبل‌های پیش‌فرض برای حذف فضاهای خالی
+              
               showSelectedLabels: false,
               showUnselectedLabels: false,
               selectedFontSize: 0,
               unselectedFontSize: 0,
-              iconSize: 20, // ۳. کوچک کردن سایز آیکون‌ها
+              iconSize: 20, 
               backgroundColor: Colors.transparent,
               elevation: 0,
               currentIndex: currentIndex,
@@ -67,26 +67,26 @@ class _HomepageNavigatorbarState extends State<HomepageNavigatorbar> {
     );
   }
 
-  // متد کمکی برای ساختن آیتم‌ها جهت خلوت شدن کد
+  
   BottomNavigationBarItem _buildNavItem(IconData icon, String title) {
     return BottomNavigationBarItem(
       icon: Column(
-        mainAxisSize: MainAxisSize.min, // ۴. جمع کردن فضای ستون
+        mainAxisSize: MainAxisSize.min, 
         children: [
           Icon(icon, size: 20),
-          const SizedBox(height: 2), // فاصله خیلی کم بین آیکون و متن
+          const SizedBox(height: 2), 
           Text(
             title,
             style: const TextStyle(
               fontFamily: "IranYekan",
-              fontSize: 12, // ۵. کوچک کردن فونت لاله زار
+              fontSize: 12, 
               fontWeight: FontWeight.w900,
               color: Constants.blackColor,
             ),
           ),
         ],
       ),
-      label: "", // جلوگیری از ارور Non-null label
+      label: "", 
     );
   }
 

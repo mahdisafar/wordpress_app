@@ -47,7 +47,7 @@ class _VerfyPageState extends State<VerfyPage> {
     super.initState();
     model = widget.customerDetailsModel;
 
-    // مقداردهی اولیه کنترلرها: مقدار از مدل گرفته شده و به کنترلر داده می‌شود
+    
     firstnameController = TextEditingController(text: model?.firstName ?? "");
     lastnameController = TextEditingController(text: model?.lastName ?? "");
     address1Controller =
@@ -82,12 +82,12 @@ class _VerfyPageState extends State<VerfyPage> {
       child: Padding(
         padding: const EdgeInsets.all(10),
         child: SingleChildScrollView(
-          // اضافه کردن اسکرول برای جلوگیری از Overflow
+          
           child: SizedBox(
-            height: context.height, // استفاده از ارتفاع صفحه برای چیدمان Stack
+            height: context.height, 
             child: Stack(
               children: [
-                // فیلد نام و نام خانوادگی
+                
                 Positioned(
                   right: 10,
                   left: 10,
@@ -98,7 +98,7 @@ class _VerfyPageState extends State<VerfyPage> {
                       SizedBox(
                         width: context.width * 0.44,
                         child: Customtextfield(
-                          // initialvalue حذف شد
+                          
                           controller: lastnameController,
                           floatingLabelBehavior: FloatingLabelBehavior.always,
                           hint: "صفری",
@@ -114,7 +114,7 @@ class _VerfyPageState extends State<VerfyPage> {
                       SizedBox(
                         width: context.width * 0.44,
                         child: Customtextfield(
-                          // initialvalue حذف شد
+                          
                           controller: firstnameController,
                           floatingLabelBehavior: FloatingLabelBehavior.always,
                           hint: "مهدی",
@@ -131,13 +131,13 @@ class _VerfyPageState extends State<VerfyPage> {
                   ),
                 ),
 
-                // خیابان اصلی
+                
                 Positioned(
                   right: 10,
                   left: 10,
                   top: context.height * 0.16,
                   child: Customtextfield(
-                    // initialvalue حذف شد
+                    
                     controller: address2Controller,
                     floatingLabelBehavior: FloatingLabelBehavior.always,
                     hint: "بلوار مدرس و..",
@@ -153,13 +153,13 @@ class _VerfyPageState extends State<VerfyPage> {
                   ),
                 ),
 
-                // خیابان فرعی
+                
                 Positioned(
                   right: 10,
                   left: 10,
                   top: context.height * 0.3,
                   child: Customtextfield(
-                    // initialvalue حذف شد
+                    
                     controller: address1Controller,
                     floatingLabelBehavior: FloatingLabelBehavior.always,
                     hint: "کوچه نسترن نبش فلان..",
@@ -175,7 +175,7 @@ class _VerfyPageState extends State<VerfyPage> {
                   ),
                 ),
 
-                // شهر و کشور
+                
                 Positioned(
                   right: 10,
                   left: 10,
@@ -186,7 +186,7 @@ class _VerfyPageState extends State<VerfyPage> {
                       SizedBox(
                         width: context.width * 0.44,
                         child: Customtextfield(
-                          // initialvalue حذف شد
+                          
                           controller: cityController,
                           floatingLabelBehavior: FloatingLabelBehavior.always,
                           hint: "تهران",
@@ -204,7 +204,7 @@ class _VerfyPageState extends State<VerfyPage> {
                       SizedBox(
                         width: context.width * 0.44,
                         child: Customtextfield(
-                          // initialvalue حذف شد
+                          
                           controller: countryController,
                           floatingLabelBehavior: FloatingLabelBehavior.always,
                           hint: "ایران",
@@ -223,7 +223,7 @@ class _VerfyPageState extends State<VerfyPage> {
                   ),
                 ),
 
-                // کد پستی و موبایل
+                
                 Positioned(
                   right: 10,
                   left: 10,
@@ -234,7 +234,7 @@ class _VerfyPageState extends State<VerfyPage> {
                       SizedBox(
                         width: context.width * 0.44,
                         child: Customtextfield(
-                          // initialvalue حذف شد
+                          
                           controller: postCodeController,
                           floatingLabelBehavior: FloatingLabelBehavior.always,
                           hint: "712321313",
@@ -252,7 +252,7 @@ class _VerfyPageState extends State<VerfyPage> {
                       SizedBox(
                         width: context.width * 0.44,
                         child: Customtextfield(
-                          // initialvalue حذف شد
+                          
                           controller: mobileController,
                           floatingLabelBehavior: FloatingLabelBehavior.always,
                           hint: "0912000000X",
@@ -271,7 +271,7 @@ class _VerfyPageState extends State<VerfyPage> {
                   ),
                 ),
 
-                // دکمه ثبت
+                
                 Positioned(
                   right: 10,
                   left: 10,
@@ -319,15 +319,15 @@ class _VerfyPageState extends State<VerfyPage> {
 
                           if (!mounted) return;
 
-                          // ۳. هدایت کاربر
+                          
                           if (widget.gotopaying) {
                             AppRouting.goTo(context, const PaymentOption());
                           } else {
-                            // از pop استفاده کنید یا اگر حتما باید ریپلیس شود:
+                            
                             AppRouting.back(context);
                           }
                         } catch (e) {
-                          // نمایش خطا
+                          
                         }
                       }
                     },
